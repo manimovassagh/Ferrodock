@@ -138,16 +138,14 @@ impl DockerClient {
         }
         let docker = &self.docker;
         let result = match action {
-            Action::Start => {
-                docker
-                    .start_container(id, None::<StartContainerOptions>)
-                    .await
-            }
-            Action::Stop => {
-                docker
-                    .stop_container(id, None::<StopContainerOptions>)
-                    .await
-            }
+            Action::Start => docker
+                .start_container(id, None::<StartContainerOptions>)
+                .await
+                .map(drop),
+            Action::Stop => docker
+                .stop_container(id, None::<StopContainerOptions>)
+                .await
+                .map(drop),
             Action::Restart => {
                 docker
                     .restart_container(id, None::<RestartContainerOptions>)

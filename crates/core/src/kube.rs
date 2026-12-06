@@ -467,6 +467,7 @@ impl DockerClient {
         self.docker
             .start_container(&created.id, None::<StartContainerOptions>)
             .await
+            .map(drop)
             .map_err(describe)
     }
 
@@ -615,13 +616,8 @@ impl DockerClient {
             self.docker
                 .start_container(&id, None::<StartContainerOptions>)
                 .await
-                .or_else(|e| match e {
-                    // Already running.
-                    bollard::errors::Error::DockerResponseServerError {
-                        status_code: 304, ..
-                    } => Ok(()),
-                    e => Err(describe(e)),
-                })?;
+                // One already running is Ok(AlreadyStarted).
+                .map_err(describe)?;
         }
         Ok(())
     }
@@ -632,12 +628,8 @@ impl DockerClient {
             self.docker
                 .stop_container(id, None::<StopContainerOptions>)
                 .await
-                .or_else(|e| match e {
-                    bollard::errors::Error::DockerResponseServerError {
-                        status_code: 304, ..
-                    } => Ok(()),
-                    e => Err(describe(e)),
-                })?;
+                // One already stopped is Ok(AlreadyStopped).
+                .map_err(describe)?;
         }
         Ok(())
     }

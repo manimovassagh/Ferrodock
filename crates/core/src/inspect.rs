@@ -1,7 +1,9 @@
 //! `docker inspect` for any resource: the raw JSON, plus the parts people
 //! look for most (environment, labels, restart policy, health).
 
-use bollard::query_parameters::{InspectContainerOptions, InspectNetworkOptions};
+use bollard::query_parameters::{
+    InspectContainerOptions, InspectImageOptions, InspectNetworkOptions,
+};
 use serde_json::Value;
 
 use super::{DockerClient, Resource, describe};
@@ -188,7 +190,10 @@ impl DockerClient {
                 .inspect_container(id, None::<InspectContainerOptions>)
                 .await
                 .map(serde_json::to_value),
-            Resource::Images => docker.inspect_image(id).await.map(serde_json::to_value),
+            Resource::Images => docker
+                .inspect_image(id, None::<InspectImageOptions>)
+                .await
+                .map(serde_json::to_value),
             Resource::Volumes => docker.inspect_volume(id).await.map(serde_json::to_value),
             Resource::Networks => docker
                 .inspect_network(id, None::<InspectNetworkOptions>)

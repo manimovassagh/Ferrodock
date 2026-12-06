@@ -36,7 +36,7 @@ homepage = "https://manimovassagh.github.io/Ferrodock/"
 
 [workspace.dependencies]
 ferrodock-core = { path = "crates/core", version = "1.46.4" }
-bollard = { version = "0.21.1", features = ["time", "ssl"] }
+bollard = { version = "0.22.0", features = ["time", "ssl"] }
 bytes = "1.12.1"
 flate2 = "1.1"
 futures-util = "0.3.34"
@@ -54,7 +54,7 @@ bollard.workspace = true
 bytes.workspace = true
 # eframe's defaults, but with only the GPU backends each system uses (the
 # wgpu entries below), not all of them on every system.
-eframe = { version = "0.37.0", default-features = false, features = [
+eframe = { version = "0.38.0", default-features = false, features = [
     "accesskit",
     "clipboard",
     "default_fonts",
@@ -67,23 +67,23 @@ eframe = { version = "0.37.0", default-features = false, features = [
 ] }
 # What eframe's `winit/default` feature turns on.
 winit = "0.30.13"
-egui_extras = { version = "0.37", default-features = false }
+egui_extras = { version = "0.38", default-features = false }
 # Checks the signature of a release's SHA256SUMS.txt before an update.
 minisign-verify = "0.3"
 futures-util.workspace = true
 serde.workspace = true
 serde_json.workspace = true
-self_update = { version = "1.3.1", default-features = false, features = ["github", "ureq", "rustls", "native-certs", "archive-zip", "compression-zip-deflate", "compression-tar-gz"] }
+self_update = { version = "1.3.4", default-features = false, features = ["github", "ureq", "rustls", "native-certs", "archive-zip", "compression-zip-deflate", "compression-tar-gz"] }
 self-replace = "1.5.0"
 notify-rust = "4.18.2"
 sha2.workspace = true
 tar.workspace = true
-vt100 = "0.16.2"
+vt100 = "0.17.0"
 ureq.workspace = true
 ruzstd = "0.9.1"
 tokio.workspace = true
 # The system's file picker; on Linux through the desktop portal, no GTK.
-rfd = { version = "0.17.2", default-features = false, features = ["xdg-portal"] }
+rfd = { version = "0.18.0", default-features = false, features = ["xdg-portal"] }
 
 # Contexts over SSH run the system's ssh, which bollard supports on Unix.
 # The GPU backends wgpu draws the window with: Metal on macOS; Direct3D 12
@@ -95,7 +95,7 @@ default-features = false
 features = ["std", "parking_lot", "wgsl", "metal"]
 
 [target.'cfg(target_os = "macos")'.dependencies.egui-wgpu]
-version = "0.37"
+version = "0.38"
 default-features = false
 features = ["macos-window-resize-jitter-fix"]
 
@@ -110,7 +110,7 @@ default-features = false
 features = ["std", "parking_lot", "wgsl", "vulkan", "gles"]
 
 [target.'cfg(unix)'.dependencies]
-bollard = { version = "0.21.1", features = ["ssh"] }
+bollard = { version = "0.22.0", features = ["ssh"] }
 
 # The menu bar / notification area icon. Linux would need GTK, so it's
 # left out there.
@@ -161,6 +161,6 @@ FileDescription = "Ferrodock"
 LegalCopyright = "Copyright (c) 2026 Mani Movassagh. MIT License."
 
 [dev-dependencies]
-egui_kittest = { version = "0.37", features = ["wgpu", "snapshot", "eframe"] }
+egui_kittest = { version = "0.38", features = ["wgpu", "snapshot", "eframe"] }
 # Building .tar.gz updates in the updater tests.
 flate2 = "1.1"
