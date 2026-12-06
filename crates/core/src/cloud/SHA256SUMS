@@ -1,7 +1,0 @@
-# The emulator image this Ferrodock downloads, and the only files it
-# accepts: written by the Cloud workflow once that version is published
-# (crates/cloud/VERSION is the next one to build). Published images never
-# change, so neither do these lines.
-cloud-v0.7.0
-796923d1bf08086381f587c6948a2336b7e8ffb48509fd6b38001ed59e5d0610  ferrocloud-amd64.tar.gz
-456ce8ad2b7700ca61db6f2cb75f87f7beaf01797d8c245d6ff6f33916920b77  ferrocloud-arm64.tar.gz
