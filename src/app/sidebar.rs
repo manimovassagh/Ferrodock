@@ -238,7 +238,7 @@ fn bottom(
         .enumerate()
         .filter(|(_, page)| page.bottom() && (!compact || page.heading() == START))
         .collect();
-    // Each run of pages under one heading is a group: CLOUD, then START.
+    // Each run of pages under one heading is a group.
     for group in bottom.chunk_by(|a, b| a.1.heading() == b.1.heading()).rev() {
         ui.add_space(if compact { 6.0 } else { 14.0 });
         for (i, page) in group.iter().rev() {

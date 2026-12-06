@@ -57,8 +57,6 @@ pub enum Intent {
     OpenComposeFile,
     /// Run a workflow locally, stop a run, or save what it made.
     Ci(crate::docker::ci::CiOp),
-    /// Start, stop, empty or ask the cloud emulator.
-    Cloud(crate::docker::cloud::CloudOp),
 }
 
 /// A question for the user before something destructive happens.
