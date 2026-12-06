@@ -7,6 +7,12 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.46.4](https://github.com/manimovassagh/Ferrodock/compare/v1.46.3...v1.46.4) - 2026-12-06
+
+### Changed
+
+- the cloud emulator moves to its own app, ferrocloud ([#428](https://github.com/manimovassagh/Ferrodock/pull/428))
+
 ## [1.46.0](https://github.com/manimovassagh/Ferrodock/compare/v1.45.0...v1.46.0) - 2026-11-14
 
 ### Added
