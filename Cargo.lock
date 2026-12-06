@@ -1710,7 +1710,7 @@ dependencies = [
 
 [[package]]
 name = "ferrodock"
-version = "1.46.4"
+version = "1.46.5"
 dependencies = [
  "block2 0.6.2",
  "bollard",
@@ -1749,7 +1749,7 @@ dependencies = [
 
 [[package]]
 name = "ferrodock-cli"
-version = "1.46.4"
+version = "1.46.5"
 dependencies = [
  "clap",
  "ferrodock-core",
@@ -1761,7 +1761,7 @@ dependencies = [
 
 [[package]]
 name = "ferrodock-core"
-version = "1.46.4"
+version = "1.46.5"
 dependencies = [
  "bollard",
  "bytes",
@@ -1780,7 +1780,7 @@ dependencies = [
 
 [[package]]
 name = "ferrodock-mcp"
-version = "1.46.4"
+version = "1.46.5"
 dependencies = [
  "ferrodock-core",
  "futures-util",
