@@ -1,12 +1,12 @@
 {
-  "version": "1.46.3",
+  "version": "1.46.4",
   "description": "The native container manager, written in Rust",
   "homepage": "https://manimovassagh.github.io/Ferrodock/",
   "license": "MIT",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/manimovassagh/Ferrodock/releases/download/v1.46.3/Ferrodock-1.46.3-windows-x64.zip",
-      "hash": "a4b7f3ab4aa14c70b123cdc2cf0a5883eb61f9107ff94fe28f1daff81afff83f"
+      "url": "https://github.com/manimovassagh/Ferrodock/releases/download/v1.46.4/Ferrodock-1.46.4-windows-x64.zip",
+      "hash": "16f0a5104fb82c839dd1a77eaf4b88fb0de7aa7d92aab7bd6d97cfe31452a3e7"
     }
   },
   "bin": [

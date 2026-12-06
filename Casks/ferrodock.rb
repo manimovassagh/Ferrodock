@@ -1,6 +1,6 @@
 cask "ferrodock" do
-  version "1.46.3"
-  sha256 "91afa926bbd1e1cc93683d441df2a0665c5e425227664dee3e4801ad19242069"
+  version "1.46.4"
+  sha256 "f76fabed4d26e8a8b4640ec6733144188e7b1cc02b2fadadff4c5edeffb09102"
 
   url "https://github.com/manimovassagh/Ferrodock/releases/download/v#{version}/Ferrodock-#{version}-macos-universal.dmg"
   name "Ferrodock"
