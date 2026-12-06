@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 
 use bollard::auth::DockerCredentials;
 use bollard::query_parameters::{
-    ImportImageOptions, PushImageOptions, SearchImagesOptions, TagImageOptions,
+    ExportImageOptions, ImportImageOptions, PushImageOptions, SearchImagesOptions, TagImageOptions,
 };
 use futures_util::StreamExt;
 use serde_json::Value;
@@ -285,7 +285,7 @@ impl DockerClient {
     pub async fn save_image(&self, image: &str, dir: &Path) -> Result<PathBuf, String> {
         let path = super::files::unique_path(dir, &tar_name(image));
         let mut file = std::fs::File::create(&path).map_err(|e| e.to_string())?;
-        let mut stream = self.docker.export_image(image);
+        let mut stream = self.docker.export_image(image, None::<ExportImageOptions>);
         while let Some(chunk) = stream.next().await {
             let chunk = match chunk {
                 Ok(chunk) => chunk,

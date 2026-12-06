@@ -6,7 +6,7 @@ use bollard::models::{
     ContainerCreateBody, HostConfig, PortBinding, RestartPolicy, RestartPolicyNameEnum,
 };
 use bollard::query_parameters::{
-    CreateContainerOptionsBuilder, CreateImageOptions, StartContainerOptions,
+    CreateContainerOptionsBuilder, CreateImageOptions, InspectImageOptions, StartContainerOptions,
 };
 use futures_util::StreamExt;
 
@@ -233,7 +233,10 @@ impl DockerClient {
 
     /// Whether `image` (a reference like `nginx:alpine`, or an ID) is here.
     pub async fn has_image(&self, image: &str) -> bool {
-        self.docker.inspect_image(image).await.is_ok()
+        self.docker
+            .inspect_image(image, None::<InspectImageOptions>)
+            .await
+            .is_ok()
     }
 
     /// Pulls `image` (e.g. `nginx:alpine`), calling `progress` as layers
