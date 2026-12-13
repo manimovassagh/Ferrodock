@@ -118,7 +118,6 @@ pub fn install(dir: &Path) -> Result<(), String> {
 /// own password dialog.
 #[cfg(target_os = "macos")]
 fn as_administrator(dir: &Path, target: &Path) -> Result<(), String> {
-    let quote = |p: &Path| format!("'{}'", p.display().to_string().replace('\'', r"'\''"));
     let mut script = format!("mkdir -p {}", quote(target));
     for program in PROGRAMS {
         script += &format!(
@@ -127,10 +126,24 @@ fn as_administrator(dir: &Path, target: &Path) -> Result<(), String> {
             quote(&target.join(program))
         );
     }
+    administrator(&script, "Ferrodock wants to install the fdock command.")
+}
+
+/// `path` quoted for the shell.
+#[cfg(not(windows))]
+pub fn quote(path: &Path) -> String {
+    format!("'{}'", path.display().to_string().replace('\'', r"'\''"))
+}
+
+/// Runs the shell `script` as root, after the system's own password
+/// dialog, which shows `prompt`.
+#[cfg(target_os = "macos")]
+pub fn administrator(script: &str, prompt: &str) -> Result<(), String> {
+    let escape = |text: &str| text.replace('\\', "\\\\").replace('"', "\\\"");
     let applescript = format!(
-        "do shell script \"{}\" with prompt \"Ferrodock wants to install the fdock command.\" \
-         with administrator privileges",
-        script.replace('\\', "\\\\").replace('"', "\\\"")
+        "do shell script \"{}\" with prompt \"{}\" with administrator privileges",
+        escape(script),
+        escape(prompt)
     );
     let output = std::process::Command::new("/usr/bin/osascript")
         .args(["-e", &applescript])
@@ -261,7 +274,7 @@ pub fn manual_steps(dir: &Path) -> Vec<String> {
 }
 
 #[cfg(windows)]
-mod windows {
+pub mod windows {
     use std::os::windows::process::CommandExt;
     use std::path::{Path, PathBuf};
     use std::process::Command;
@@ -311,6 +324,22 @@ $path = (Get-Item 'HKCU:\Environment').GetValue('Path', '', 'DoNotExpandEnvironm
 $parts = @($path -split ';' | Where-Object { $_ -ne '' })
 if ($parts -notcontains $dir) {
   $new = (@($parts) + $dir) -join ';'
+  New-ItemProperty -Path 'HKCU:\Environment' -Name Path -Value $new -PropertyType ExpandString -Force | Out-Null
+  [Environment]::SetEnvironmentVariable('FERRODOCK_PATH_CHANGED', '1', 'User')
+  [Environment]::SetEnvironmentVariable('FERRODOCK_PATH_CHANGED', $null, 'User')
+}
+"#;
+        powershell(SCRIPT, Some(dir)).map(|_| ())
+    }
+
+    /// Takes `dir` out of the user's Path again.
+    pub fn remove_from_user_path(dir: &Path) -> Result<(), String> {
+        const SCRIPT: &str = r#"
+$dir = $env:FERRODOCK_DIR
+$path = (Get-Item 'HKCU:\Environment').GetValue('Path', '', 'DoNotExpandEnvironmentNames')
+$parts = @($path -split ';' | Where-Object { $_ -ne '' })
+if ($parts -contains $dir) {
+  $new = (@($parts | Where-Object { $_ -ne $dir })) -join ';'
   New-ItemProperty -Path 'HKCU:\Environment' -Name Path -Value $new -PropertyType ExpandString -Force | Out-Null
   [Environment]::SetEnvironmentVariable('FERRODOCK_PATH_CHANGED', '1', 'User')
   [Environment]::SetEnvironmentVariable('FERRODOCK_PATH_CHANGED', $null, 'User')

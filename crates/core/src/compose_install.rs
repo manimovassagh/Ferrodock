@@ -67,7 +67,10 @@ pub async fn ensure(downloading: impl FnOnce()) -> Result<(), String> {
 pub fn install(target: &Path) -> Result<(), String> {
     let (asset, sha256) = ASSET.ok_or("Docker Compose has no build for this computer")?;
     let url = format!("https://github.com/docker/compose/releases/download/{VERSION}/{asset}");
-    let mut response = ureq::get(&url).call().map_err(|e| format!("{url}: {e}"))?;
+    let mut response = crate::ci::fetch::agent()
+        .get(&url)
+        .call()
+        .map_err(|e| format!("{url}: {e}"))?;
     let mut program = Vec::new();
     response
         .body_mut()

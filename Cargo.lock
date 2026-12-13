@@ -1776,6 +1776,7 @@ dependencies = [
  "tokio",
  "ureq",
  "vt100",
+ "zip",
 ]
 
 [[package]]

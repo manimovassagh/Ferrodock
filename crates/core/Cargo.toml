@@ -28,6 +28,10 @@ ureq.workspace = true
 # Downloads trust the system's certificates, company ones included.
 rustls-native-certs = "0.8.5"
 
+# The Docker CLI comes in a .zip on Windows (`docker_install`).
+[target.'cfg(windows)'.dependencies]
+zip = { version = "9.2", default-features = false, features = ["deflate"] }
+
 # Contexts over SSH run the system's ssh, which bollard supports on Unix.
 [target.'cfg(unix)'.dependencies]
 bollard = { workspace = true, features = ["ssh"] }

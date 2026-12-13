@@ -73,6 +73,9 @@ pub struct Settings {
     /// Ferrodock has put `fdock` on the PATH (or found that it needs a
     /// password), so it doesn't try again at start.
     pub cli_installed: bool,
+    /// The `docker` command uses Ferrodock's engine (`docker_command`).
+    /// None until Ferrodock first runs and decides.
+    pub docker_command: Option<bool>,
     /// Ferrodock opens when the user logs in. Read from the system at
     /// start, never saved: the system's login items are the record.
     #[serde(skip)]
@@ -98,6 +101,7 @@ impl Default for Settings {
             engine_memory_mib: None,
             engine_disk_gib: None,
             cli_installed: false,
+            docker_command: None,
             launch_at_login: false,
         }
     }
@@ -312,6 +316,11 @@ pub fn show(
                     ui.add_space(18.0);
                     heading(ui, p, "Ferrodock's engine");
                     engine_section(ui, p, settings, engine);
+                }
+                if super::docker_command::SUPPORTED {
+                    ui.add_space(18.0);
+                    heading(ui, p, "Docker command");
+                    docker_command_section(ui, p, settings);
                 }
                 if crate::app::tray::Tray::SUPPORTED {
                     ui.add_space(18.0);
@@ -584,6 +593,54 @@ fn engine_section(ui: &mut egui::Ui, p: &Palette, settings: &mut Settings, engin
             .size(12.0)
             .color(p.muted),
         );
+    }
+}
+
+/// "Use Ferrodock for the docker command", with how it's going and what
+/// else is set up.
+fn docker_command_section(ui: &mut egui::Ui, p: &Palette, settings: &mut Settings) {
+    use super::docker_command::{self, Progress};
+    let progress = docker_command::progress();
+    let mut on = settings.docker_command.unwrap_or(false);
+    ui.horizontal(|ui| {
+        let changed = ui
+            .add_enabled_ui(progress != Progress::Running, |ui| {
+                ui.checkbox(&mut on, "Use Ferrodock for the docker command")
+            })
+            .inner
+            .changed();
+        if changed {
+            settings.docker_command = Some(on);
+            docker_command::start(on, repaint(ui));
+        }
+        if progress == Progress::Running {
+            ui.spinner();
+        }
+    });
+    let note = match (&progress, on, docker_command::other_engine()) {
+        (Progress::Failed(error), ..) => {
+            ui.label(
+                RichText::new(format!("Couldn't change it: {error}"))
+                    .size(12.0)
+                    .color(p.danger),
+            );
+            None
+        }
+        (_, false, Some(other)) => Some(format!(
+            "Another engine has it now ({other}). Turned on, Ferrodock's becomes the current \
+             context."
+        )),
+        (_, true, _) => Some(if cfg!(target_os = "macos") {
+            "docker, Compose and buildx in any terminal, and /var/run/docker.sock for other \
+             tools, use Ferrodock's engine."
+                .to_owned()
+        } else {
+            "docker, Compose and buildx in any new terminal use Ferrodock's engine.".to_owned()
+        }),
+        _ => None,
+    };
+    if let Some(note) = note {
+        ui.label(RichText::new(note).size(12.0).color(p.muted));
     }
 }
 

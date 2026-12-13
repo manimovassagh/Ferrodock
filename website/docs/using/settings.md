@@ -63,6 +63,15 @@ Shown once [Ferrodock's own engine](../engine.md) is set up.
   - Linux: its data folder, `/var/lib/ferrodock`, is deleted. This asks for
     your admin password.
 
+### Docker command
+
+**Use Ferrodock for the docker command**: the `docker` command, Compose
+and buildx in any terminal use [Ferrodock's own engine](../engine.md#the-docker-command).
+On by itself the first time Ferrodock runs when no other engine is set up;
+when one is, it says which, and turning it on makes `ferrodock` the
+current Docker context. Turning it off gives the command back to the
+`default` context. On macOS, either way asks for your password once.
+
 ### Menu bar / Notification area
 
 **Keep running there when the window is closed** (macOS and Windows). Turn

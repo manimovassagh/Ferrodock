@@ -115,6 +115,21 @@ fn physical_memory_mib() -> Option<u64> {
     None
 }
 
+/// Offers the engine to the `docker` command as the `ferrodock` context.
+#[cfg(engine)]
+pub fn add_context() -> Result<(), String> {
+    let paths = Paths::locate().ok_or("No home folder")?;
+    context::add(&paths.host())
+}
+
+/// Where the engine's socket is, for the standard socket to point at.
+pub fn socket() -> Option<std::path::PathBuf> {
+    if cfg!(target_os = "linux") {
+        return Some(ferrodock_core::builtin::LINUX_SOCKET.into());
+    }
+    Paths::locate().map(|p| p.socket)
+}
+
 /// How long quitting waits for an engine that's booting, to stop it.
 #[cfg_attr(not(engine), allow(dead_code))]
 pub(crate) const QUIT_WAIT: std::time::Duration = std::time::Duration::from_secs(60);

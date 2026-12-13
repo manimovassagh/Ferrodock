@@ -80,7 +80,13 @@ impl Paths {
         } else {
             "docker-compose"
         };
-        self.dir.join("bin").join(name)
+        self.bin().join(name)
+    }
+
+    /// The folder with Ferrodock's own `docker` command and its plugins
+    /// (`docker_install`), and its copy of Compose.
+    pub fn bin(&self) -> PathBuf {
+        self.dir.join("bin")
     }
 
     /// Whether the engine is set up: the image downloaded, or on Windows

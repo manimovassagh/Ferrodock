@@ -233,7 +233,7 @@ const FEATURES = [
   },
   {
     title: "Works with any engine",
-    text: "Ferrodock's own engine on Macs, Windows and Linux, any other Docker engine you run, or local Podman on macOS and Linux. Switch engines from the sidebar.",
+    text: "Ferrodock's own engine on Macs, Windows and Linux, with the docker command, Compose and buildx ready in every terminal. Or any other Docker engine you run, or local Podman on macOS and Linux. Switch engines from the sidebar.",
     icon: icon(<><path d="M12 2v6" /><path d="M12 16v6" /><circle cx="12" cy="12" r="4" /></>),
   },
 ];

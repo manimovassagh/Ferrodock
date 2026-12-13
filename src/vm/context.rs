@@ -1,8 +1,8 @@
 //! The `ferrodock` Docker context: the engine offered to the `docker`
 //! command and other tools, for `docker context use ferrodock`. Written
 //! as `docker context create` writes it, so the Docker CLI needn't be
-//! installed. It's never made the current context: that stays the user's
-//! choice.
+//! installed. It's made the current context only by the "Use Ferrodock
+//! for the docker command" setting (`app/docker_command`).
 
 // Tested everywhere, used only where there's an engine.
 #![cfg_attr(not(engine), allow(dead_code))]

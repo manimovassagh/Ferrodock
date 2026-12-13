@@ -60,6 +60,10 @@ that instead.
 - **Disk**: what your containers use of the engine's CPUs and memory right
   now, the busiest first; where the space goes, freed in one step with a
   preview of exactly what's deleted. Or start over with **Reset Docker**.
+- **The `docker` command, ready**: like any engine you install, `docker`,
+  Compose and buildx work in every terminal with Ferrodock's engine, and
+  `/var/run/docker.sock` points at it on macOS and Linux. When another
+  engine is set up, Ferrodock leaves it alone; a setting switches over.
 - **Command palette** (⌘K / Ctrl+K) and keyboard shortcuts for everything.
 - **Any engine**: Ferrodock's own, a local `dockerd`, local Podman on macOS
   and Linux, or any Docker context, including remote ones over TLS or SSH.
@@ -151,6 +155,10 @@ Ferrodock.
   it's missing, Ferrodock installs it (with an administrator prompt).
 - **Linux**: the Docker engine itself, as a system service. Setting it up
   asks for your admin password once; then it starts with your computer.
+
+The `docker` command in your terminal uses it, with Compose and buildx,
+as soon as it's set up: Ferrodock brings Docker's own CLI when there isn't
+one.
 
 Already run Docker somewhere? Ferrodock connects to it through
 `DOCKER_HOST` or your Docker contexts, and detects local Podman on macOS

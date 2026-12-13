@@ -21,19 +21,58 @@ checks it, and starts it. From then on:
 - it shows up as **Ferrodock** in the [engine list](./engines.md#switching-engines),
   so you can switch to and from it at any time;
 - images, containers and volumes you create in it are kept between runs;
-- the `docker` command and other Docker tools can use it too: Ferrodock
-  adds a Docker context called `ferrodock` that points at it. Switch to it
-  with
-
-  ```bash
-  docker context use ferrodock
-  ```
-
-  and back with `docker context use default`. Ferrodock never switches
-  your current context itself.
+- the `docker` command works with it in any terminal, with Compose and
+  buildx: see [The docker command](#the-docker-command).
 
 The first start can take a minute. Ferrodock connects as soon as the
 engine is up.
+
+## The docker command
+
+As with any other engine you install, the `docker` command in your
+terminal uses Ferrodock's engine, with nothing to set up:
+
+```bash
+docker run --rm hello-world
+docker compose up -d
+docker buildx build .
+```
+
+The first time Ferrodock runs, and only when no other Docker engine is
+set up on your computer, it:
+
+- downloads Docker's own `docker` command, with the Compose and buildx
+  plugins, into `~/.ferrodock/bin` (`%LOCALAPPDATA%\Ferrodock\bin` on
+  Windows), checked against pinned checksums;
+- puts `docker` on your PATH: a link in `/usr/local/bin` on macOS, in
+  `~/.local/bin` on Linux, and the folder on your Path on Windows;
+- makes the `ferrodock` Docker context, which points at the engine, the
+  current one, and adds the plugin folder to `~/.docker/config.json`;
+- on macOS, links `/var/run/docker.sock` to the engine, for tools that only
+  look there (Testcontainers, IDE plugins, local cloud emulators). macOS
+  empties `/var/run` at every start, so a small system job
+  (`/Library/LaunchDaemons/io.github.manimovassagh.ferrodock.docker-socket.plist`)
+  makes the link again. This and the link in `/usr/local/bin` ask for your
+  password once. On Linux the engine's service makes the same link,
+  `/run/docker.sock`, and on Windows the engine serves Docker's usual pipe.
+
+The standard socket is linked only when nothing else is there, so it never
+takes it from another engine.
+
+**Another engine already set up?** If Docker Desktop, OrbStack, Rancher
+Desktop, Colima, the Docker engine from your system's packages, or another
+`docker` command is found, Ferrodock leaves the `docker` command to it.
+Turn on **Use Ferrodock for the docker command** in
+[Settings → Docker command](./using/settings.md#docker-command) to make
+`ferrodock` the current context anyway. Or switch by hand:
+
+```bash
+docker context use ferrodock   # Ferrodock's engine
+docker context use default     # back to the other one
+```
+
+Turning the setting off makes `default` the current context again and
+removes the links and the system job Ferrodock made.
 
 ## Updates
 
@@ -81,8 +120,9 @@ download is about 120 MB.
   install it once with `softwareupdate --install-rosetta --agree-to-license`,
   then restart the engine. To pick the Intel variant of an image that has
   both, add `--platform linux/amd64`.
-- The `docker` command can use it too: `docker context use ferrodock`,
-  or `export DOCKER_HOST=unix://$HOME/.ferrodock/docker.sock`.
+- The `docker` command uses it ([The docker command](#the-docker-command)).
+  Its socket is `~/.ferrodock/docker.sock`, and `/var/run/docker.sock`
+  links to it.
 
 ## Windows
 
@@ -135,8 +175,9 @@ Docker engine itself, run as a system service called `ferrodock-engine`.
 - Like Docker on Linux, it starts with your computer and keeps running
   when you quit Ferrodock, so your containers keep running too.
 - Published ports are on `localhost`, as usual on Linux.
-- The `docker` command can use it: `docker context use ferrodock`, or
-  `export DOCKER_HOST=unix:///run/ferrodock/docker.sock`.
+- The `docker` command uses it ([The docker command](#the-docker-command)).
+  When no other engine has `/run/docker.sock`, the service links it to
+  Ferrodock's.
 - Its log: `journalctl -u ferrodock-engine`.
 
 If Docker is already installed as the `docker` service, Ferrodock uses
@@ -161,8 +202,10 @@ Quit Ferrodock first, so the engine is stopped.
 - **Linux:** run
   `sudo systemctl disable --now ferrodock-engine && sudo rm -rf /etc/systemd/system/ferrodock-engine.service /opt/ferrodock /var/lib/ferrodock`.
 
-On every platform, also run `docker context rm ferrodock` (switch to
-another context first if it's the current one).
+Before that, turn off **Use Ferrodock for the docker command** in
+Settings, so the current context, the links and the system job are
+undone. Then, on every platform, run `docker context rm ferrodock` and
+delete Ferrodock's `bin` folder if it's still there.
 
 This deletes every image, container and volume in Ferrodock's engine. You
 can set it up again at any time.

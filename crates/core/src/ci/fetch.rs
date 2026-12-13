@@ -114,7 +114,7 @@ fn fetch_into(
 
 /// Trusts what the system trusts (and `SSL_CERT_FILE`), so company
 /// proxies with their own certificate authority work.
-fn agent() -> ureq::Agent {
+pub(crate) fn agent() -> ureq::Agent {
     use ureq::tls::{Certificate, RootCerts, TlsConfig};
     let found = rustls_native_certs::load_native_certs();
     let roots = if found.certs.is_empty() {
