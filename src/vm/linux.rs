@@ -59,6 +59,9 @@ ExecStart=/opt/ferrodock/engine/bin/dockerd --host unix:///run/ferrodock/docker.
 # Joining a group only counts from the next login; owning the socket lets
 # the user in straight away (it's root:ferrodock, 0660, otherwise).
 ExecStartPost=/bin/chown $user /run/ferrodock/docker.sock
+# The standard socket, for tools that only look there, when no other
+# engine has it.
+ExecStartPost=/bin/sh -c 'test -e /run/docker.sock || ln -sfn /run/ferrodock/docker.sock /run/docker.sock'
 RuntimeDirectory=ferrodock
 Delegate=yes
 KillMode=process
@@ -236,6 +239,13 @@ mod tests {
         assert!(setup.contains("usermod -a -G ferrodock \"$user\""));
         assert!(!setup.contains("$group"));
         assert!(setup.contains("ExecStartPost=/bin/chown $user /run/ferrodock/docker.sock"));
+    }
+
+    #[test]
+    fn takes_the_standard_socket_only_when_its_free() {
+        assert!(super::SETUP.contains(
+            "test -e /run/docker.sock || ln -sfn /run/ferrodock/docker.sock /run/docker.sock"
+        ));
     }
 
     #[test]

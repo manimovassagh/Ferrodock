@@ -9,6 +9,7 @@ mod autostart;
 mod cli_install;
 mod commands;
 mod components;
+mod docker_command;
 mod engine_start;
 mod integrations;
 mod keys;
@@ -89,6 +90,7 @@ impl FerrodockApp {
         }
         let mut settings = settings;
         install_cli_once(&mut settings);
+        docker_command::set_up_once(&mut settings);
         let ctx = cc.egui_ctx.clone();
         let worker = Worker::spawn(move || ctx.request_repaint());
         let pages = pages::all();

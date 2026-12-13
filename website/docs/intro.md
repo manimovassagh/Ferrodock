@@ -45,6 +45,10 @@ own Docker engine, so there's nothing else to install. It also connects
 to any other Docker engine you already have, local or remote, and detects
 local Podman on macOS and Linux.
 
+With Ferrodock's engine, the `docker` command, Compose and buildx work in
+any terminal, as with any engine you install. See
+[The docker command](./engine.md#the-docker-command).
+
 ## Next steps
 
 - [Install Ferrodock](./installation.md) and set up an engine.

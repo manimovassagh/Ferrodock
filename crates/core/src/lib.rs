@@ -22,6 +22,7 @@ mod containers;
 mod create;
 mod debug;
 mod disk;
+pub mod docker_install;
 mod engines;
 mod events;
 mod files;
