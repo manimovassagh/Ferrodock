@@ -7,6 +7,12 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.47.0](https://github.com/manimovassagh/Ferrodock/compare/v1.46.5...v1.47.0) - 2026-12-13
+
+### Added
+
+- the docker command works with Ferrodock's engine ([#435](https://github.com/manimovassagh/Ferrodock/pull/435))
+
 ## [1.46.4](https://github.com/manimovassagh/Ferrodock/compare/v1.46.3...v1.46.4) - 2026-12-06
 
 ### Changed
